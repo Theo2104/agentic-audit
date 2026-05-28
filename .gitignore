@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Live-Probe-Artefakte — echte Crawl-Daten NIEMALS committen
+reports/live/
+reports/FINDINGS-*.json
+reports/FINDINGS-*.md
+reports/RECHECK-*.md
+reports/deepdives/
+
+# Lokale Routen-Konfiguration mit echten Ziel-URLs
+# (nur scripts/routes.example.json wird versioniert)
+scripts/routes.json
+
+# Versehentlicher leerer Nested-Klon (nicht Teil dieses Repos)
+/agentic-audit/
+
+# IDE / Editor
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

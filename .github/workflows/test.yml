@@ -1,0 +1,19 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      # Die Unit-Tests prüfen nur reine Hilfsfunktionen (robots.txt-Parser u. a.)
+      # und brauchen weder Playwright noch Lighthouse — daher kein npm install.
+      - name: Run unit tests
+        run: node --test

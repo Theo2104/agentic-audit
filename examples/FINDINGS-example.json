@@ -1,0 +1,79 @@
+{
+  "_comment": "FIKTIVES Beispiel zur Demonstration des Output-Schemas. Keine echte Website, keine echten Daten. Erzeugt für eine erfundene Konferenz-Seite 'TechFair Example 2026'.",
+  "timestamp": "2026-01-15T10:00:00Z",
+  "scope": "full-theme",
+  "liveArtifacts": "reports/live/2026-01-15/",
+  "wordpressVersion": "6.x",
+  "counts": {
+    "total": 5,
+    "bySeverity": { "HIGH": 2, "MEDIUM": 2, "LOW": 1 },
+    "byDomain": { "UX": 0, "SEO": 1, "A11Y": 2, "PERF": 1, "CONTENT": 1 }
+  },
+  "findings": [
+    {
+      "id": "A11Y-1",
+      "severity": "HIGH",
+      "title": "Hero- und Sponsor-Bilder ohne alt-Attribut",
+      "description": "Informationstragende Bilder werden ohne alt-Attribut ausgegeben. Screenreader-Nutzer erhalten keinen Bildinhalt; auf einer öffentlich-rechtlichen Seite ist das nach BITV 2.0 beanstandungsfähig.",
+      "files": ["template-parts/hero.php:12", "template-parts/sponsors.php:40"],
+      "url": "https://www.example-techfair.org/",
+      "evidence": "Lighthouse 'image-alt' fail (impact: critical). Beispiel: <img src=\"/wp-content/uploads/hero.jpg\"> ohne alt-Attribut.",
+      "wcag": "1.1.1",
+      "suggested_fix": "Informationstragende Bilder: alt=\"<?php echo esc_attr( get_the_title() ); ?>\". Rein dekorative Bilder: alt=\"\" und aria-hidden=\"true\".",
+      "effort": "M",
+      "impact": "L"
+    },
+    {
+      "id": "A11Y-2",
+      "severity": "HIGH",
+      "title": "Sekundär-Buttons mit Kontrast 2.9:1 — fails WCAG 1.4.3 AA",
+      "description": "Die hellgraue Button-Schrift auf weißem Grund erreicht nur 2.9:1 (Pflicht 4.5:1). Betrifft alle sekundären CTAs und damit zentrale Interaktionen.",
+      "files": ["assets/css/main.css:210"],
+      "url": "https://www.example-techfair.org/program",
+      "evidence": "Lighthouse 'color-contrast': foreground #9aa0a6, background #ffffff, ratio 2.85, expected 4.5.",
+      "wcag": "1.4.3",
+      "suggested_fix": ".btn-secondary { color: #5f6368; } /* 5.74:1 */",
+      "effort": "S",
+      "impact": "L"
+    },
+    {
+      "id": "PERF-1",
+      "severity": "MEDIUM",
+      "title": "Hero-Bild als 3,2-MB-JPG ohne moderne Bildformate ausgeliefert",
+      "description": "Das Above-the-Fold-Hero-Bild ist ein unkomprimiertes JPG ohne WebP/AVIF-Variante und ohne srcset. Dominiert LCP auf langsamen Verbindungen.",
+      "files": ["template-parts/hero.php:12"],
+      "url": "https://www.example-techfair.org/",
+      "evidence": "Lighthouse 'modern-image-formats' Est savings 2,1 MiB; LCP mobil 4,8 s.",
+      "wcag": null,
+      "suggested_fix": "Hero als WebP exportieren, via wp_get_attachment_image() mit sizes/srcset ausliefern, fetchpriority=\"high\" und kein loading=\"lazy\" für das LCP-Bild.",
+      "effort": "S",
+      "impact": "M"
+    },
+    {
+      "id": "SEO-1",
+      "severity": "MEDIUM",
+      "title": "Identische Meta-Description auf allen Unterseiten",
+      "description": "Jede Seite liefert dieselbe generische Meta-Description. Suchmaschinen können die Seiten nicht differenzieren; Click-Through-Rate leidet.",
+      "files": ["header.php:18"],
+      "url": "https://www.example-techfair.org/projects",
+      "evidence": "Alle gemessenen Routen zeigen content=\"TechFair Example 2026 — Die Konferenz.\" im <meta name=\"description\">.",
+      "wcag": null,
+      "suggested_fix": "Pro Seite eine individuelle Description (≤155 Zeichen) pflegen, idealerweise über ein SEO-Plugin oder ein ACF-Feld je Seite.",
+      "effort": "S",
+      "impact": "M"
+    },
+    {
+      "id": "CONTENT-1",
+      "severity": "LOW",
+      "title": "Primärer CTA 'Senden' ist unspezifisch",
+      "description": "Der Haupt-Button des Anmeldeformulars heißt nur 'Senden'. Konkrete Microcopy verbessert Verständlichkeit und Conversion.",
+      "files": ["page-register.php:64"],
+      "url": "https://www.example-techfair.org/login",
+      "evidence": "<button type=\"submit\">Senden</button> ohne Bezug zur Aktion.",
+      "wcag": null,
+      "suggested_fix": "Button-Text auf die konkrete Aktion umstellen, z. B. 'Jetzt anmelden' oder 'Ticket sichern'.",
+      "effort": "S",
+      "impact": "S"
+    }
+  ]
+}

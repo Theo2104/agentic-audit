@@ -1,0 +1,21 @@
+{
+  "baseUrl": "https://www.example.org",
+  "routes": [
+    "/",
+    "/about",
+    "/program",
+    "/participate",
+    "/projects",
+    "/sponsors",
+    "/login",
+    "/imprint",
+    "/privacy",
+    "/accessibility"
+  ],
+  "viewports": [
+    { "name": "desktop", "width": 1440, "height": 900 },
+    { "name": "mobile", "width": 375, "height": 812 }
+  ],
+  "delayBetweenRequestsMs": 1500,
+  "userAgent": "WCAG-Audit-Bot/1.0 (research; +https://www.example.org/contact)"
+}
